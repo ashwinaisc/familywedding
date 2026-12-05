@@ -120,7 +120,15 @@ rsvpForm.addEventListener('submit', async event => {
   submitButton.textContent = 'Sending RSVP…';
   status.textContent = 'Please wait while we save your response.';
   try {
-    await fetch(rsvpEndpoint, {method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,phone,count,version:'Ashwin friends'})});
+    await fetch(rsvpEndpoint, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        name, phone, count, version: 'Ashwin friends',
+        attending: 'wedding', weddingGuests: Number(count), receptionGuests: 0,
+      }),
+    });
     status.textContent = `Thank you, ${name}. Your RSVP for ${count} ${count === '1' ? 'guest' : 'guests'} has been received.`;
     submitButton.textContent = 'RSVP received';
   } catch (error) {
